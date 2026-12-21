@@ -24,7 +24,7 @@ public record GunsmithQuestUtils
 
     public static readonly Dictionary<MongoId, List<QuestReference>> GunsmithQuests = new()
     {
-        [QuestTpl.GUNSMITH_PART_1] =
+        [QuestTpl.GUNSMITH_MP_133] =
         [
             new QuestReference
             {
@@ -38,7 +38,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_2] =
+        [QuestTpl.GUNSMITH_AKS_74U] =
         [
             new QuestReference
             {
@@ -53,7 +53,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_3] =
+        [QuestTpl.GUNSMITH_HK_MP5] =
         [
             new QuestReference
             {
@@ -68,7 +68,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_16] =
+        [QuestTpl.GUNSMITH_MASTER_PART_3] =
         [
             new QuestReference
             {
@@ -83,7 +83,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_13] =
+        [QuestTpl.GUNSMITH_AS_VAL] =
         [
             new QuestReference
             {
@@ -98,7 +98,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_7] =
+        [QuestTpl.GUNSMITH_M4A1] =
         [
             new QuestReference
             {
@@ -113,7 +113,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_5] =
+        [QuestTpl.GUNSMITH_MODEL_870] =
         [
             new QuestReference
             {
@@ -128,7 +128,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_6] =
+        [QuestTpl.GUNSMITH_AKM] =
         [
             new QuestReference
             {
@@ -143,7 +143,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_8] =
+        [QuestTpl.GUNSMITH_AKS_74N] =
         [
             new QuestReference
             {
@@ -158,7 +158,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_10] =
+        [QuestTpl.GUNSMITH_AK_105] =
         [
             new QuestReference
             {
@@ -173,7 +173,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_15] =
+        [QuestTpl.GUNSMITH_MASTER_PART_2] =
         [
             new QuestReference
             {
@@ -188,7 +188,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_17] =
+        [QuestTpl.GUNSMITH_MASTER_PART_4] =
         [
             new QuestReference
             {
@@ -203,7 +203,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_12] =
+        [QuestTpl.GUNSMITH_MPX] =
         [
             new QuestReference
             {
@@ -218,7 +218,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_18] =
+        [QuestTpl.GUNSMITH_MASTER_PART_5] =
         [
             new QuestReference
             {
@@ -233,7 +233,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_20] =
+        [QuestTpl.GUNSMITH_MASTER_PART_7] =
         [
             new QuestReference
             {
@@ -248,7 +248,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_22] =
+        [QuestTpl.GUNSMITH_MASTER_PART_9] =
         [
             new QuestReference
             {
@@ -263,7 +263,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_4] =
+        [QuestTpl.GUNSMITH_OP_SKS] =
         [
             new QuestReference
             {
@@ -278,7 +278,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_9] =
+        [QuestTpl.GUNSMITH_P226R] =
         [
             new QuestReference
             {
@@ -293,7 +293,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_11] =
+        [QuestTpl.GUNSMITH_VECTOR_9X19] =
         [
             new QuestReference
             {
@@ -308,7 +308,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_14] =
+        [QuestTpl.GUNSMITH_MASTER_PART_1] =
         [
             new QuestReference
             {
@@ -323,7 +323,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_19] =
+        [QuestTpl.GUNSMITH_MASTER_PART_6] =
         [
             new QuestReference
             {
@@ -338,7 +338,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_21] =
+        [QuestTpl.GUNSMITH_MASTER_PART_8] =
         [
             new QuestReference
             {
@@ -365,7 +365,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_23] =
+        [QuestTpl.GUNSMITH_MASTER_PART_10] =
         [
             new QuestReference
             {
@@ -380,7 +380,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_24] =
+        [QuestTpl.GUNSMITH_MASTER_PART_11] =
         [
             new QuestReference
             {
@@ -395,7 +395,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_PART_25] =
+        [QuestTpl.GUNSMITH_MASTER_PART_13] =
         [
             new QuestReference
             {
@@ -410,22 +410,7 @@ public record GunsmithQuestUtils
                 }
             }
         ],
-        [QuestTpl.GUNSMITH_SPECIAL_ORDER] =
-        [
-            new QuestReference
-            {
-                Id = new MongoId("674eeef57518cfe511ff6cfe"),
-                Counter = new Counter
-                {
-                    Id = "674eeef55e9266f510e75a5c",
-                    Conditions =
-                    [
-                        new Condition { Id = new MongoId("674eeef5450a1e0c45e3df0e")}
-                    ]
-                }
-            }
-        ],
-        [QuestTpl.GUNSMITH_OLD_FRIENDS_REQUEST] =
+        [QuestTpl.GUNSMITH_MASTER_PART_12] =
         [
             new QuestReference
             {

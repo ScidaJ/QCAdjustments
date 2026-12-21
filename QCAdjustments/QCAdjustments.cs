@@ -41,19 +41,16 @@ public class QCAdjustments(
             logger.Info("Beginning Gunsmith adjustments");
         }
 
-        foreach (var q in _questsDb)
+        foreach (var (questId, quest) in _questsDb)
         {
-            var questId = q.Key;
-            var quest = q.Value;
-            
-            if (_config.QuestBlacklist.Contains(quest.QuestName))
+            if (_config.QuestBlacklist.Contains(quest.Name))
             {
-                logger.Info("Skipping quest adjustment for " + quest.QuestName);
+                logger.Info("Skipping quest adjustment for " + quest.Name);
                 continue;
             }
             
             // Level adjustment start. Need to look at quest format to find level available for start.
-            if (quest.Conditions.AvailableForStart is null)
+            if (quest.Conditions.AvailableForStart.Count < 1)
             {
                 goto Finish;
             }
@@ -64,7 +61,7 @@ public class QCAdjustments(
             }
 
             Finish:
-            if (quest.Conditions.AvailableForFinish is null)
+            if (quest.Conditions.AvailableForFinish.Count < 1)
             {
                 goto Gunsmith;
             }
@@ -75,6 +72,7 @@ public class QCAdjustments(
                 KillTargetAdjustments(qC, _config.KillTargets, logger);
             }
 
+            // XP check and adjustment. Could be expanded in the future, should be split into own method.
             if (quest.Rewards != null)
             {
                 foreach (var rC in quest.Rewards)
@@ -93,6 +91,7 @@ public class QCAdjustments(
                 }
             }
 
+            // Gunsmith config check.
             Gunsmith:
             if (_config.Gunsmith.Enabled is not true)
             {
@@ -119,7 +118,8 @@ public class QCAdjustments(
     {
         var conditions = quest.Conditions.AvailableForFinish;
 
-        if (conditions is null)
+        // Task condition sanity check
+        if (conditions.Count < 1)
         {
             return;
         }
@@ -131,6 +131,7 @@ public class QCAdjustments(
             var currCondition = GunsmithQuestUtils.GunsmithQuests[questId][conditionCounter];
             var taskWeapon = new HashSet<string>();
 
+            // Quest target can be either a list or object, must check for which one it's expecting.
             switch (c.Target)
             {
                 case { List: not null, IsList: true }:
@@ -141,6 +142,7 @@ public class QCAdjustments(
                     break;
             }
 
+            // New condition creation. Grabs corresponding IDs from GunsmithQuestUtils.
             questConditions.Add(new QuestCondition
             {
                 Id = currCondition.Id,
@@ -170,6 +172,7 @@ public class QCAdjustments(
             conditionCounter++;
         }
 
+        // Task replacement, clears array.
         if (replaceTask)
         {
             conditions.Clear();
@@ -181,13 +184,13 @@ public class QCAdjustments(
 
     private static void KillTargetAdjustments(QuestCondition quest, Constants.TargetsConfig targets, ISptLogger<QCAdjustments> logger)
     {
-        // Quest type check
+        // Quest type check.
         if (quest.ConditionType != nameof(Constants.ConditionTypes.CounterCreator))
         {
             return;
         }
 
-        // Null check
+        // Null check.
         if (quest.Counter?.Conditions is null)
         {
             return;
@@ -198,7 +201,7 @@ public class QCAdjustments(
             // Matching target to enum.
             if (Enum.TryParse<Constants.Targets>(c.Target?.Item, true, out var killTargets))
             {
-                // Finding target
+                // Finding target.
                 var t = killTargets switch
                 {
                     Constants.Targets.Any => targets.Any.ToString(),
@@ -242,7 +245,7 @@ public class QCAdjustments(
             condition.PlantTime = Math.Round(t);
         }
             
-        // Applying multiplier
+        // Applying multiplier.
         if (condition.Value is double d and > 1.0)
         {
             d *= m;
@@ -260,15 +263,16 @@ public class QCAdjustments(
         }
         var l = condition.Value ?? 1;
         l *= config.Multipliers.Level;
-        condition.Value = Math.Ceiling(l);
+        // Inline check against max level for quest level adjustment.
+        condition.Value = l > 79 ? 79 : Math.Ceiling(l);
 
         Itar:
-        // Is This A Reference trader loyalty change
+        // Is This A Reference trader loyalty change.
         if (questId != QuestTpl.IS_THIS_A_REFERENCE || condition.ConditionType != "TraderStanding" || config.ItarLoyalty < 0)
         {
             return;
         }
         condition.Value = config.ItarLoyalty;
-        logger.Info("Set ITAR Loyalty");
+        logger.Info("Set ITAR Loyalty: " + condition.Value);
     }
 }
