@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Reflection.Metadata;
 using SPTarkov.Common.Models.Logging;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
@@ -214,6 +215,8 @@ public class QCAdjustments(
 
                 // Changing target
                 c.Target = new ListOrT<string>(null, t);
+                if(!t.Equals(nameof(Constants.Targets.Savage)))
+                    c.SavageRole = null;
             }
         }
     }
