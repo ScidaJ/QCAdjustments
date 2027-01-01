@@ -1,3 +1,5 @@
+# With the shut down of SPT this repository is being archived, and no more development will occur. BattleState Game's abuse of the American legal system has led to this, making false and inflammatory claims of the Single Player Tushonka modding project. That project and this one were both made out of an overwhelming of love for the game and its community, and nothing will ever change that. So much love to the Single Player Tushonka team and all modders involved in the project. #WeAreSPT
+
 # QCAdjustments
 
 I was getting a little annoyed at how grindy some of the quests in Tushonka were so decided to adjust the target amounts of some of them. This mod affects all quests with conditions of `CounterCreator`, `FindItem`, `HandoverItem`, `LeaveItemAtLocation`, and `SellItemToTrader`, as well as including the ability to adjust the Gunsmith quest conditions. The lowest value that this mod will go is 1, so it will not remove quest conditions, simply make them easier(or harder) to complete.
