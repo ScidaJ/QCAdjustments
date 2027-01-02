@@ -1,4 +1,4 @@
-# With the shut down of SPT this repository is being archived, and no more development will occur. BattleState Game's abuse of the legal system has led to this, making false and inflammatory claims of the Single Player Tushonka modding project. That project and this one were both made out of an overwhelming of love for the game and its community, and nothing will ever change that. So much love to the Single Player Tushonka team and all modders involved in the project. #WeAreSPT
+# With the shut down of SPT this repository is being archived, and no more development will occur. BattleState Games' abuse of the legal system has led to this, making false and inflammatory claims of the Single Player Tushonka modding project. That project and this one were both made out of an overwhelming of love for the game and its community, and nothing will ever change that. So much love to the Single Player Tushonka team and all modders involved in the project. #WeAreSPT
 
 # QCAdjustments
 
